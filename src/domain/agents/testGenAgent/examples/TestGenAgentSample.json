@@ -1,0 +1,79 @@
+{
+  "provider": "fixture",
+  "scenario": {
+    "schemaVersion": "1.0",
+    "name": "single-role-development",
+    "moduleId": "cpp-module",
+    "repositoryRoot": ".",
+    "sourcePaths": [
+      "tests/fixtures/cpp/Module.cpp"
+    ],
+    "publicInterfacePaths": [],
+    "allowedGeneratedPaths": [
+      "tests/fixtures/cpp/Module.cpp"
+    ],
+    "prepareCommands": [],
+    "referenceCommands": [],
+    "firstIterationCommands": [],
+    "finalCommands": []
+  },
+  "iteration": 0,
+  "payload": {
+    "moduleId": "cpp-module",
+    "sourceSnapshotRef": {
+      "material": "source"
+    },
+    "publicInterfaceRefs": [
+      {
+        "material": "source"
+      }
+    ],
+    "languageId": "cpp",
+    "testPolicyRef": {
+      "material": "policy"
+    },
+    "allowedTestPaths": [
+      "tests/generated.cpp"
+    ]
+  },
+  "materials": {
+    "source": {
+      "content": {
+        "path": "tests/fixtures/cpp/Module.cpp",
+        "content": "int calculate() { return 4; }"
+      },
+      "mediaType": "application/json"
+    },
+    "policy": {
+      "content": {
+        "languageId": "cpp",
+        "standard": "c++17",
+        "allowedTestPaths": [
+          "tests/generated.cpp"
+        ]
+      },
+      "mediaType": "application/json"
+    }
+  },
+  "modelOutput": {
+    "files": [
+      {
+        "path": "tests/generated.cpp",
+        "content": "int calculate();\nint test_public_result(void) { return calculate() == 4 ? 0 : 1; }\n"
+      }
+    ],
+    "cases": [
+      {
+        "caseId": "case-1",
+        "testPath": "tests/generated.cpp",
+        "target": "Public result",
+        "input": "calculate()",
+        "expected": "4",
+        "sourceEvidence": [
+          "tests/fixtures/cpp/Module.cpp"
+        ],
+        "entryPoint": "test_public_result"
+      }
+    ]
+  }
+}

@@ -1,5 +1,23 @@
+# Copyright (c) 2026 linlisWorkTeam
+# SPDX-License-Identifier: MIT
+# 文件功能：维护gitignore相关的项目配置与工程说明。
+# Python and local browser/test artifacts
+**/__pycache__/
+*.py[cod]
+.playwright-cli/
+playwright-report/
+test-results/
+
+# Atomic-write leftovers
+knowledge/**/*.tmp
+knowledge/**/*.write-*
+
+# Knowledge flywheel local runtime
+.workpanel/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
 node_modules/
-dist/
-coverage/
-.agent-runs/
-*.log
+
+# Local operator configuration and secrets
+.env.local

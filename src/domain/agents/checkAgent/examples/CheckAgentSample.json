@@ -1,0 +1,99 @@
+{
+  "provider": "fixture",
+  "scenario": {
+    "schemaVersion": "1.0",
+    "name": "single-role-development",
+    "moduleId": "cpp-module",
+    "repositoryRoot": ".",
+    "sourcePaths": [
+      "tests/fixtures/cpp/Module.cpp"
+    ],
+    "publicInterfacePaths": [],
+    "allowedGeneratedPaths": [
+      "tests/fixtures/cpp/Module.cpp"
+    ],
+    "prepareCommands": [],
+    "referenceCommands": [],
+    "firstIterationCommands": [],
+    "finalCommands": []
+  },
+  "iteration": 0,
+  "payload": {
+    "sourceSnapshotRef": {
+      "material": "source"
+    },
+    "generatedCodeRef": {
+      "material": "code"
+    },
+    "comparisonRulesRef": {
+      "material": "rules"
+    }
+  },
+  "materials": {
+    "source": {
+      "content": {
+        "files": [
+          {
+            "path": "tests/fixtures/cpp/Module.cpp",
+            "content": "int calculate() { return 4; }"
+          }
+        ]
+      },
+      "mediaType": "application/json"
+    },
+    "code": {
+      "content": {
+        "files": [
+          {
+            "path": "tests/fixtures/cpp/Module.cpp",
+            "content": "int calculate() { return 3; }"
+          }
+        ]
+      },
+      "mediaType": "application/json"
+    },
+    "rules": {
+      "content": [
+        {
+          "id": "behavior",
+          "description": "Compare public return values"
+        }
+      ],
+      "mediaType": "application/json"
+    }
+  },
+  "modelOutput": {
+    "scope": [
+      "tests/fixtures/cpp/Module.cpp"
+    ],
+    "findings": [
+      {
+        "ruleId": "behavior",
+        "original": {
+          "status": "present",
+          "locations": [
+            {
+              "path": "tests/fixtures/cpp/Module.cpp",
+              "startLine": 1,
+              "endLine": 1,
+              "kind": "function"
+            }
+          ]
+        },
+        "generated": {
+          "status": "present",
+          "locations": [
+            {
+              "path": "tests/fixtures/cpp/Module.cpp",
+              "startLine": 1,
+              "endLine": 1,
+              "kind": "function"
+            }
+          ]
+        },
+        "message": "Public result differs",
+        "severity": "BLOCKER"
+      }
+    ]
+  }
+}
